@@ -8,6 +8,7 @@ public class Constants {
 
             Map.entry(210, "Otp Generated Successfully"),
             Map.entry(211, "Otp Verified Successfully."),
+            Map.entry(212,"Test Successful."),
 
 
             Map.entry(400, "Bad Request."),
@@ -22,6 +23,7 @@ public class Constants {
 
 
             Map.entry(452,"Bad Credentials."),
+            Map.entry(453,"Method Not Allowed"),
 
 
 

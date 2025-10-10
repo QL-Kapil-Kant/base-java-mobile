@@ -10,6 +10,7 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.NoHandlerFoundException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -36,16 +37,23 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ApiResponse.builder().code(452).build(),HttpStatus.UNAUTHORIZED);
     }
 
+    @ExceptionHandler(NoHandlerFoundException.class)
+    public ResponseEntity<ApiResponse> handleNoHandlerFoundException(NoHandlerFoundException ex){
+        log.error("NoHandlerFoundException occurred: {}", ex.getMessage(), ex);
+        return new ResponseEntity<>(ApiResponse.builder().code(404).build(),HttpStatus.NOT_FOUND);
+    }
+
+
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ApiResponse> handleMethodNotSupported(HttpRequestMethodNotSupportedException ex) {
         log.error("HttpRequestMethodNotSupportedException occurred: {}", ex.getMessage(), ex);
-        return new ResponseEntity<>(ApiResponse.builder().code(405).build(), HttpStatus.METHOD_NOT_ALLOWED);
+        return new ResponseEntity<>(ApiResponse.builder().code(453).build(), HttpStatus.METHOD_NOT_ALLOWED);
     }
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ApiResponse> handleRuntimeException(RuntimeException ex) {
         log.error("RuntimeException occurred: {}", ex.getMessage(), ex);
-        return new ResponseEntity<>(ApiResponse.builder().code(500).build(), HttpStatus.INTERNAL_SERVER_ERROR);
+        return new ResponseEntity<>(ApiResponse.builder().code(500).data(ex.getMessage()).build(), HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @ExceptionHandler(BaseApplicationException.class)

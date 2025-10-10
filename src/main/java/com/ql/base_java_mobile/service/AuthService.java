@@ -11,4 +11,6 @@ public interface AuthService {
 
     OtpValidateResponse validateOtp(OtpValidateRequest otpValidateRequest);
 
+    String testAuthentication();
+
 }

@@ -21,7 +21,7 @@ public class Otp {
     private String otpCode;
 
     @OneToOne
-    @JoinColumn(name= "contact_id")
+    @JoinColumn(name = "contact_id")
     private Contact contact;
 
     @CreationTimestamp
