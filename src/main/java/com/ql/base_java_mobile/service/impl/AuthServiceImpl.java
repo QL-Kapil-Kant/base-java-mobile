@@ -18,8 +18,6 @@ import com.ql.base_java_mobile.repository.OtpRepository;
 import com.ql.base_java_mobile.repository.UserRepository;
 import com.ql.base_java_mobile.service.AuthService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
